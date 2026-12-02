@@ -1,0 +1,211 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>A Little Question 💗</title>
+  <link rel="stylesheet" href="./style.css">
+</head>
+<body>
+  <div class="blob one"></div>
+  <div class="blob two"></div>
+
+  <button class="music-btn" id="musicBtn" type="button" aria-expanded="false">♫ Our little playlist</button>
+  <div class="music-panel" id="musicPanel" aria-hidden="true">
+    <div class="music-panel-kicker">A LITTLE SOUNDTRACK FOR US 💗</div>
+    <div class="music-panel-title" id="musicTrackTitle">Metafora Berpelukan</div>
+    <div class="music-panel-artist" id="musicTrackArtist">Dongker</div>
+    <iframe
+      id="spotifyPlayer"
+      title="Our little playlist on Spotify"
+      src="https://open.spotify.com/embed/track/4sO6fCMER2FByNbcUnKkOS?utm_source=generator&theme=0"
+      width="320"
+      height="152"
+      frameborder="0"
+      allow="autoplay; clipboard-write; encrypted-media; fullscreen; picture-in-picture"
+      loading="lazy"
+    ></iframe>
+    <div class="music-controls">
+      <button type="button" id="prevTrackBtn" aria-label="Previous song">⏮</button>
+      <span id="musicTrackCount">01 / 04</span>
+      <button type="button" id="nextTrackBtn" aria-label="Next song">⏭</button>
+    </div>
+    <label class="music-select-label" for="musicSelect">Pick a song ✨</label>
+    <select id="musicSelect" class="music-select">
+      <option value="0">Metafora Berpelukan — Dongker</option>
+      <option value="1">MALU MALU — dia, INDAHKUS</option>
+      <option value="2">Cupid (Twin Ver.) — FIFTY FIFTY</option>
+      <option value="3">Viral Hits Indonesia — Spotify Playlist</option>
+    </select>
+    <button type="button" class="music-hide-btn" id="hideMusicBtn">Hide player ✕</button>
+  </div>
+
+  <main class="card">
+    <span class="sparkle sparkle-one">✦</span>
+    <span class="sparkle sparkle-two">✧</span>
+
+    <div class="badge">A VERY IMPORTANT QUESTION</div>
+    <div class="teddy">🌙</div>
+
+    <h1>Will you be mine? 💗</h1>
+    <p class="subtitle">
+      I have something important to ask you...
+      and I really hope your answer is YES! 🥺
+    </p>
+
+    <div class="button-area" id="buttonArea">
+      <button id="yesBtn">YES! 💖</button>
+      <button id="noBtn">NO 🙈</button>
+    </div>
+
+    <div class="hint">psst... try clicking NO if you can 👀</div>
+    <div class="counter" id="counter">NO escape attempts: 0</div>
+  </main>
+
+  <div class="success" id="successScreen">
+    <div class="success-card celebration-card">
+      <div class="big-heart">💖</div>
+      <h1>YAAAAAY!!</h1>
+      <p class="success-message">
+        I knew you'd say YES! 🥹💕<br>
+        You just made my day a whole lot sweeter.
+      </p>
+
+      <section class="anniversary-section">
+        <div class="badge">OUR SPECIAL DAY</div>
+        <h2 id="anniversaryDate">Our Anniversary</h2>
+        <div class="anniversary-calendar" id="anniversaryCalendar"></div>
+        <p class="calendar-note">A day worth remembering forever 💗</p>
+      </section>
+
+      <section class="date-section">
+  <h2>Where should we go? 💌</h2>
+  <p>Pick your favorite idea for our date!</p>
+
+  <form id="dateForm">
+
+    <div class="date-options">
+      <button type="button" class="date-option" data-value="Nonton">
+        <span class="option-icon">🎬</span>
+        <span class="option-copy">
+          <strong>Nonton</strong>
+          <small>Movies, snacks & good company</small>
+        </span>
+      </button>
+
+      <button type="button" class="date-option" data-value="Konser">
+        <span class="option-icon">🎤</span>
+        <span class="option-copy">
+          <strong>Konser</strong>
+          <small>Sing along and make memories</small>
+        </span>
+      </button>
+
+      <button type="button" class="date-option" data-value="Bengong / Makan Bareng">
+        <span class="option-icon">🍜</span>
+        <span class="option-copy">
+          <strong>Bengong / Makan Bareng</strong>
+          <small>Just us, food, and random conversations</small>
+        </span>
+      </button>
+
+      <button type="button" class="date-option" data-value="Keliling Mall">
+        <span class="option-icon">🛍️</span>
+        <span class="option-copy">
+          <strong>Keliling Mall</strong>
+          <small>Window shopping and wandering around</small>
+        </span>
+      </button>
+
+      <button type="button" class="date-option" data-value="Namatin Rute TJ">
+        <span class="option-icon">🚌</span>
+        <span class="option-copy">
+          <strong>Namatin Rute TJ</strong>
+          <small>Let's complete the TransJakarta routes</small>
+        </span>
+      </button>
+
+      <button type="button" class="date-option" data-value="Namatin Rute MRT">
+        <span class="option-icon">🚇</span>
+        <span class="option-copy">
+          <strong>Namatin Rute MRT</strong>
+          <small>One station at a time, together</small>
+        </span>
+      </button>
+
+      <button type="button" class="date-option" data-value="Namatin Rute KRL">
+        <span class="option-icon">🚆</span>
+        <span class="option-copy">
+          <strong>Namatin Rute KRL</strong>
+          <small>Our little train adventure</small>
+        </span>
+      </button>
+    </div>
+
+    <div class="date-schedule">
+      <h2>When should we go? 🗓️</h2>
+      <p>Choose our special date and time!</p>
+
+      <div class="schedule-field">
+        <label for="dateInput">📅 Date</label>
+        <input
+          type="date"
+          id="dateInput"
+          required
+        >
+      </div>
+
+      <div class="schedule-field">
+        <label for="timeInput">🕒 Time</label>
+        <input
+          type="time"
+          id="timeInput"
+          required
+        >
+      </div>
+
+      <div class="schedule-field email-field">
+        <label for="emailInput">💌 Your Email</label>
+        <input
+          type="email"
+          id="emailInput"
+          name="email"
+          placeholder="your@email.com"
+          autocomplete="email"
+          required
+        >
+        <small class="email-hint">I'll send our little date plan right to your inbox. &lt;3</small>
+      </div>
+    </div>
+
+    <button type="submit" id="confirmDateBtn" disabled>
+      This one! 💗
+    </button>
+
+  </form>
+
+  <p id="dateResult" class="date-result"></p>
+</section>
+
+      <button id="againBtn">Again? 💗</button>
+    </div>
+  </div>
+
+
+  <div class="thankyou-modal" id="thankyouModal" aria-hidden="true">
+    <div class="thankyou-card" role="dialog" aria-modal="true" aria-labelledby="thankyouTitle">
+      <div class="thankyou-sparkle">✦ ✧ ✦</div>
+      <div class="thankyou-heart">💗</div>
+      <div class="badge">IT'S OFFICIAL</div>
+      <h2 id="thankyouTitle">YAAAAAY!!</h2>
+      <p class="thankyou-main">Thank you for making this little plan with me!</p>
+      <p class="thankyou-copy">Your date is officially on the calendar now. Check your inbox for our little plan, date partnerrr.</p>
+      <p class="thankyou-footer">Can't wait to see youuu! &lt;3</p>
+      <button type="button" id="closeThankyouBtn">Hehe, see you soon! 💌</button>
+    </div>
+  </div>
+
+  <script src="https://cdn.jsdelivr.net/npm/@emailjs/browser@4/dist/email.min.js"></script>
+  <script src="./script.js"></script>
+</body>
+</html>
