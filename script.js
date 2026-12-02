@@ -57,6 +57,15 @@ function moveNoButton(force = false) {
   const btn = noBtn.getBoundingClientRect();
 
   const padding = 5;
+  const gap = 12;
+  const yesRect = yesBtn.getBoundingClientRect();
+  const areaRect = area;
+  const yesBox = {
+    left: yesRect.left - areaRect.left - gap,
+    right: yesRect.right - areaRect.left + gap,
+    top: yesRect.top - areaRect.top - gap,
+    bottom: yesRect.bottom - areaRect.top + gap
+  };
 
   const maxX = Math.max(
     padding,
@@ -71,17 +80,35 @@ function moveNoButton(force = false) {
   const oldX = parseFloat(noBtn.style.left) || area.width * .58;
   const oldY = parseFloat(noBtn.style.top) || 34;
 
-  let x, y;
+  let x = padding;
+  let y = padding;
+  let scale = 1;
+  let rotation = 0;
 
   for (let i = 0; i < 20; i++) {
-    x = padding + Math.random() * Math.max(0, maxX - padding);
-    y = padding + Math.random() * Math.max(0, maxY - padding);
+    scale = 0.65 + Math.random() * 0.85;
+    rotation = -18 + Math.random() * 36;
+    const scaledWidth = noBtn.offsetWidth * scale;
+    const scaledHeight = noBtn.offsetHeight * scale;
+    const visualLeft = padding + Math.random() * Math.max(0, maxX - padding);
+    const visualTop = padding + Math.random() * Math.max(0, maxY - padding);
+    const candidate = {
+      left: visualLeft - (scaledWidth - noBtn.offsetWidth) / 2,
+      right: visualLeft + noBtn.offsetWidth + (scaledWidth - noBtn.offsetWidth) / 2,
+      top: visualTop - (scaledHeight - noBtn.offsetHeight) / 2,
+      bottom: visualTop + noBtn.offsetHeight + (scaledHeight - noBtn.offsetHeight) / 2
+    };
 
-    if (Math.hypot(x - oldX, y - oldY) > 75) break;
+    x = visualLeft;
+    y = visualTop;
+
+    const overlapsYes = candidate.left < yesBox.right &&
+      candidate.right > yesBox.left &&
+      candidate.top < yesBox.bottom &&
+      candidate.bottom > yesBox.top;
+
+    if (!overlapsYes && Math.hypot(x - oldX, y - oldY) > 75) break;
   }
-
-  const scale = 0.65 + Math.random() * 0.85;
-  const rotation = -18 + Math.random() * 36;
 
   noBtn.style.left = x + "px";
   noBtn.style.top = y + "px";
@@ -126,11 +153,20 @@ document.addEventListener("pointermove", (event) => {
 
 noBtn.addEventListener("pointerdown", (event) => {
   event.preventDefault();
+  event.stopPropagation();
+
+  // Keep the touch sequence attached to NO after it moves. Without capture,
+  // mobile browsers can release the tap over YES and synthesize a YES click.
+  if (event.pointerType === "touch" && noBtn.setPointerCapture) {
+    noBtn.setPointerCapture(event.pointerId);
+  }
+
   moveNoButton(true);
 });
 
 noBtn.addEventListener("click", (event) => {
   event.preventDefault();
+  event.stopPropagation();
   moveNoButton(true);
 });
 
